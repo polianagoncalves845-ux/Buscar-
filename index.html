@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerador de @ do Instagram</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #fafafa;
+            margin: 0;
+        }
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            text-align: center;
+            width: 300px;
+        }
+        input {
+            width: 90%;
+            padding: 10px;
+            margin: 15px 0;
+            border: 1px solid #dbdbdb;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        .resultado {
+            margin-top: 15px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        a {
+            color: #e1306c;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>Buscar @ Instagram</h2>
+    <input type="text" id="nomeInput" placeholder="Digite o nome..." oninput="gerarArroba()">
+    <div class="resultado" id="resultado"></div>
+</div>
+
+<script>
+    function gerarArroba() {
+        const input = document.getElementById('nomeInput').value;
+        const resultado = document.getElementById('resultado');
+
+        // Remove acentos, espaços e deixa tudo em minúsculo
+        const usuario = input
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .toLowerCase()
+            .replace(/[^a-z0-9._]/g, "");
+
+        if (usuario.length > 0) {
+            resultado.innerHTML = `<a href="https://instagram.com/${usuario}" target="_blank">@${usuario}</a>`;
+        } else {
+            resultado.innerHTML = "";
+        }
+    }
+</script>
+
+</body>
+</html>
